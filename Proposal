@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Valentine?</title>
+    <style>
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        button {
+            font-size: 1.2rem;
+            padding: 12px 25px;
+            margin: 10px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #yes {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #no {
+            background-color: #ddd;
+        }
+    </style>
+</head>
+<body>
+
+    <div>
+        <h1 id="question">Will you be my Valentine? 💖</h1>
+        <button id="yes" onclick="yesClicked()">Yes 💕</button>
+        <button id="no" onclick="noClicked()">No 😐</button>
+    </div>
+
+    <script>
+        let noCount = 0;
+        const questions = [
+            "Are you sure? 🥺",
+            "Like… really sure? 😭",
+            "But we'll be sooo good together 😭",
+            "I’ll be extra nice, promise 💔",
+            "This is getting painful now 😔",
+            "Okay but imagine us together 😭💖"
+        ];
+
+        function noClicked() {
+            noCount++;
+
+            const question = document.getElementById("question");
+            const yesBtn = document.getElementById("yes");
+            const noBtn = document.getElementById("no");
+
+            question.innerText = questions[Math.min(noCount - 1, questions.length - 1)];
+
+            let scale = 1 + noCount * 0.3;
+            yesBtn.style.transform = `scale(${scale})`;
+
+            noBtn.style.transform = `translate(${Math.random()*100 - 50}px, ${Math.random()*100 - 50}px)`;
+        }
+
+        function yesClicked() {
+            document.body.innerHTML = `
+                <h1>YAYYYY 💖🥹<br>You just made my day 💘</h1>
+            `;
+        }
+    </script>
+
+</body>
+</html>
